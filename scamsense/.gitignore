@@ -1,0 +1,22 @@
+# Compiled Java output
+backend/out/
+*.class
+
+# Secrets & environment
+.env
+.env.local
+
+# Local runtime databases & caches (never commit user history)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.db-journal
+data/analysis_history.jsonl
+data/analysis_history.jsonl.tmp
+data/rdap_bootstrap_cache.json
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

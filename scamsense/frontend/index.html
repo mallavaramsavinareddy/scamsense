@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamSense — Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="ScamSense Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.25 3.4 10.1 8 11 4.6-.9 8-5.75 8-11V5l-8-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">Scam<span>Sense</span></span>
+      </a>
+
+      <button id="navToggle" type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">Menu</button>
+
+      <nav id="primaryNav" class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="message-analyzer.html" data-nav="message-analyzer">Message Analyzer</a>
+        <a href="url-scanner.html" data-nav="url-scanner">URL Scanner</a>
+        <a href="history.html" data-nav="history">History</a>
+        <a href="dataset.html" data-nav="dataset">Dataset</a>
+        <a href="comparison.html" data-nav="comparison">Compare</a>
+        <a href="about.html" data-nav="about">About</a>
+      </nav>
+
+      <div id="serverStatus" class="status-pill status-checking" title="Backend API status">
+        <span class="status-dot"></span>
+        <span id="serverStatusText">Connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section">
+      <div class="hero-copy">
+        <p class="eyebrow">Real-World Scam &amp; Threat Intelligence Platform</p>
+        <h1>Think Before You Click.</h1>
+        <p class="subtitle">
+          Inspect suspicious <strong>SMS, WhatsApp messages, emails, URLs, and domains</strong> using
+          passive DNS/RDAP/TLS checks, external threat intelligence APIs, a Naive Bayes NLP classifier,
+          social-engineering signal detection, and an indexed <strong>Trie</strong> pattern engine.
+        </p>
+        <div class="hero-actions">
+          <a href="message-analyzer.html" class="btn btn-primary">Analyze a Message</a>
+          <a href="url-scanner.html" class="btn btn-secondary">Scan a URL / Domain</a>
+        </div>
+        <p class="disclaimer-inline mt-12">
+          <strong>Safety First:</strong> ScamSense never visits suspicious webpages or executes page scripts.
+          Unknown URLs without corroborated threat-intel evidence are reported as <strong>Inconclusive</strong>, never assumed <strong>Safe</strong>.
+        </p>
+      </div>
+
+      <div class="integration-strip" aria-label="Active detection sources">
+        <span class="strip-label">Live Sources:</span>
+        <span id="intBadgeGsb" class="source-pill">GSB</span>
+        <span id="intBadgeVt" class="source-pill">VirusTotal</span>
+        <span id="intBadgeUrlhaus" class="source-pill">URLhaus</span>
+        <span id="intBadgePt" class="source-pill">PhishTank</span>
+        <span id="intBadgeDns" class="source-pill">DNS</span>
+        <span id="intBadgeRdap" class="source-pill">RDAP</span>
+        <span id="intBadgeTls" class="source-pill">TLS</span>
+        <span id="intBadgeMl" class="source-pill">NLP/ML</span>
+        <span id="intBadgeDb" class="source-pill">DB</span>
+      </div>
+
+      <div class="metrics-grid home-stats-grid">
+        <div class="metric-card">
+          <span class="metric-label">Indexed Scam Patterns</span>
+          <span id="homeStatPatterns" class="metric-value mono">—</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">NLP Training Corpus</span>
+          <span id="homeStatMl" class="metric-value mono">—</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Active Intel Sources</span>
+          <span id="homeStatSources" class="metric-value mono">—</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Recorded Analyses</span>
+          <span id="homeStatHistory" class="metric-value mono">—</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <div class="section-heading">
+        <h2>Explore ScamSense Tools</h2>
+      </div>
+      <div class="feature-grid">
+        <a href="message-analyzer.html" class="card feature-card">
+          <h3>Message Analyzer</h3>
+          <p>Paste SMS, WhatsApp, or email text to run Trie pattern matching, NLP/ML classification, negation-aware signal detection, and embedded link scans.</p>
+          <span class="feature-link">Open Message Analyzer →</span>
+        </a>
+        <a href="url-scanner.html" class="card feature-card">
+          <h3>URL &amp; Domain Scanner</h3>
+          <p>Check URLs against Google Safe Browsing, VirusTotal, URLhaus, PhishTank, DNS-over-HTTPS, IANA RDAP domain age, and SNI-pinned TLS certificates.</p>
+          <span class="feature-link">Open URL Scanner →</span>
+        </a>
+        <a href="history.html" class="card feature-card">
+          <h3>Analysis History</h3>
+          <p>Review, filter, inspect full evidence JSON, or delete past scans stored with automatic sensitive-data redaction.</p>
+          <span class="feature-link">View History →</span>
+        </a>
+        <a href="dataset.html" class="card feature-card">
+          <h3>Dataset Explorer</h3>
+          <p>Browse and search the indexed demonstration dataset powering Trie-based phrase matching across 10 scam categories.</p>
+          <span class="feature-link">Browse Dataset →</span>
+        </a>
+        <a href="comparison.html" class="card feature-card">
+          <h3>Algorithm Comparison</h3>
+          <p>Run live Trie Search vs. Linear Search benchmarks on the Java backend using <code>System.nanoTime()</code> and verify result equivalence.</p>
+          <span class="feature-link">Compare Algorithms →</span>
+        </a>
+        <a href="about.html" class="card feature-card">
+          <h3>About ScamSense</h3>
+          <p>Learn how the multi-layer risk engine works, check active integration status, and review privacy, SSRF, and uncertainty policies.</p>
+          <span class="feature-link">Learn More →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>ScamSense</strong> — Real-World Scam &amp; Threat Detection Platform</span>
+      <span>Java HTTP Server · Threat Intel APIs · Naive Bayes NLP · Trie Engine</span>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="pages/home.js"></script>
+</body>
+</html>

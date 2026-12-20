@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamSense — URL &amp; Domain Scanner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="ScamSense Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.25 3.4 10.1 8 11 4.6-.9 8-5.75 8-11V5l-8-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">Scam<span>Sense</span></span>
+      </a>
+
+      <button id="navToggle" type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">Menu</button>
+
+      <nav id="primaryNav" class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="message-analyzer.html" data-nav="message-analyzer">Message Analyzer</a>
+        <a href="url-scanner.html" data-nav="url-scanner">URL Scanner</a>
+        <a href="history.html" data-nav="history">History</a>
+        <a href="dataset.html" data-nav="dataset">Dataset</a>
+        <a href="comparison.html" data-nav="comparison">Compare</a>
+        <a href="about.html" data-nav="about">About</a>
+      </nav>
+
+      <div id="serverStatus" class="status-pill status-checking" title="Backend API status">
+        <span class="status-dot"></span>
+        <span id="serverStatusText">Connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-intro">
+      <p class="eyebrow">Passive Threat Intelligence · SSRF-Protected</p>
+      <h1>URL &amp; Domain Scanner</h1>
+      <p class="subtitle">
+        Inspect any URL or domain passively using configured threat intelligence APIs, DNS-over-HTTPS,
+        IANA RDAP domain registration data, SNI-pinned TLS certificate inspection, and lexical analysis.
+        Suspicious sites are <strong>never visited</strong>.
+      </p>
+    </section>
+
+    <div class="integration-strip" aria-label="Active threat intelligence sources">
+      <span class="strip-label">Sources:</span>
+      <span id="intBadgeGsb" class="source-pill">GSB</span>
+      <span id="intBadgeVt" class="source-pill">VirusTotal</span>
+      <span id="intBadgeUrlhaus" class="source-pill">URLhaus</span>
+      <span id="intBadgePt" class="source-pill">PhishTank</span>
+      <span id="intBadgeDns" class="source-pill">DNS</span>
+      <span id="intBadgeRdap" class="source-pill">RDAP</span>
+      <span id="intBadgeTls" class="source-pill">TLS</span>
+    </div>
+
+    <section class="card analyzer-card">
+      <div class="field-header">
+        <label for="urlInput" class="field-label">Suspicious URL or domain name</label>
+        <span class="counter">Passive inspection · SSRF-protected</span>
+      </div>
+
+      <div class="url-input-row">
+        <input
+          id="urlInput"
+          type="text"
+          class="text-input url-input"
+          placeholder="https://example.com/path or suspicious-domain.xyz"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="scanUrlBtn" type="button" class="btn btn-primary">Scan URL</button>
+        <button id="clearUrlBtn" type="button" class="btn btn-secondary">Clear</button>
+      </div>
+
+      <div class="examples-block">
+        <span class="examples-label">Quick URL tests (never visited):</span>
+        <div class="example-chips" id="urlExampleChips">
+          <button type="button" class="chip" data-url="https://example.com">example.com</button>
+          <button type="button" class="chip" data-url="https://www.google.com">google.com</button>
+          <button type="button" class="chip" data-url="http://paypa1-secure-verify.xyz/login/update.apk">Lookalike + APK (lexical)</button>
+          <button type="button" class="chip" data-url="https://sbi.co.in@suspicious-login.top/kyc">"@" Authority Trick</button>
+          <button type="button" class="chip" data-url="http://127.0.0.1/admin">SSRF Block Test</button>
+        </div>
+      </div>
+
+      <div id="loadingIndicator" class="loading-bar hidden" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loadingText">Scanning…</span>
+      </div>
+
+      <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+    </section>
+
+    <section id="riskSection" class="results-section hidden" aria-live="polite">
+      <div class="section-heading">
+        <div>
+          <h2>Risk Assessment</h2>
+          <p id="riskTimestamp" class="section-subtitle">—</p>
+        </div>
+        <span id="riskTargetBadge" class="badge badge-neutral">URL / Domain Scan</span>
+      </div>
+
+      <div class="card risk-summary-card">
+        <div class="risk-score-col">
+          <div id="riskGauge" class="risk-gauge">
+            <span id="riskScoreValue" class="risk-score-num mono">0</span>
+            <span class="risk-score-max">/100</span>
+          </div>
+          <span id="riskClassBadge" class="badge badge-neutral">Inconclusive</span>
+          <span id="riskConfidenceText" class="small-meta">Confidence: —</span>
+        </div>
+        <div class="risk-details-col">
+          <h3 id="riskHeadline" class="risk-headline">—</h3>
+          <div class="risk-reasons-block">
+            <h4>Key Reasons</h4>
+            <ul id="riskReasonsList" class="reason-list"></ul>
+          </div>
+          <div class="risk-sources-row" id="riskSourcesRow"></div>
+          <p id="riskLimitations" class="limitations-note"></p>
+        </div>
+      </div>
+
+      <div id="indicatorsContainer" class="card sub-card hidden">
+        <h3>Detected Indicators</h3>
+        <div id="indicatorsList" class="indicators-list"></div>
+      </div>
+    </section>
+
+    <section id="urlResultsSection" class="results-section hidden" aria-live="polite">
+      <div class="section-heading">
+        <div>
+          <h2>Threat Intelligence &amp; Domain Report</h2>
+          <p id="urlInspectedTarget" class="section-subtitle mono">—</p>
+        </div>
+        <span class="badge badge-emerald">No Page Visited</span>
+      </div>
+
+      <div class="card sub-card">
+        <h3>Threat Intelligence Sources</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Source</th>
+                <th>Status</th>
+                <th>Verdict</th>
+                <th>Detections</th>
+                <th>Details</th>
+                <th>Timestamp</th>
+                <th>Latency</th>
+              </tr>
+            </thead>
+            <tbody id="tiTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="intel-grid">
+        <article class="card intel-card">
+          <h3>Domain Registration (RDAP)</h3>
+          <dl id="rdapDetails" class="kv-list"></dl>
+        </article>
+        <article class="card intel-card">
+          <h3>SSL / TLS Certificate</h3>
+          <dl id="tlsDetails" class="kv-list"></dl>
+        </article>
+        <article class="card intel-card">
+          <h3>DNS Records</h3>
+          <dl id="dnsDetails" class="kv-list"></dl>
+        </article>
+        <article class="card intel-card">
+          <h3>URL Structure &amp; Lexical</h3>
+          <dl id="lexicalDetails" class="kv-list"></dl>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>ScamSense</strong> — Real-World Scam &amp; Threat Detection Platform</span>
+      <span><a href="history.html">View Analysis History →</a></span>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="pages/url-scanner.js"></script>
+</body>
+</html>

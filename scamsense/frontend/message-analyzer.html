@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamSense — Message Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="ScamSense Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.25 3.4 10.1 8 11 4.6-.9 8-5.75 8-11V5l-8-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">Scam<span>Sense</span></span>
+      </a>
+
+      <button id="navToggle" type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">Menu</button>
+
+      <nav id="primaryNav" class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="message-analyzer.html" data-nav="message-analyzer">Message Analyzer</a>
+        <a href="url-scanner.html" data-nav="url-scanner">URL Scanner</a>
+        <a href="history.html" data-nav="history">History</a>
+        <a href="dataset.html" data-nav="dataset">Dataset</a>
+        <a href="comparison.html" data-nav="comparison">Compare</a>
+        <a href="about.html" data-nav="about">About</a>
+      </nav>
+
+      <div id="serverStatus" class="status-pill status-checking" title="Backend API status">
+        <span class="status-dot"></span>
+        <span id="serverStatusText">Connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-intro">
+      <p class="eyebrow">NLP / ML · Signal Analysis · Indexed Trie</p>
+      <h1>Message Analyzer</h1>
+      <p class="subtitle">
+        Paste any suspicious SMS, WhatsApp message, email, or chat snippet. ScamSense combines a
+        Multinomial Naive Bayes classifier, negation-aware fraud signal detection, embedded link scanning,
+        and the indexed Trie pattern dataset into one explainable risk assessment.
+      </p>
+    </section>
+
+    <section class="card analyzer-card">
+      <div class="field-header">
+        <label for="messageInput" class="field-label">Suspicious message or phrase</label>
+        <span id="inputCounter" class="counter">0 words · 0 chars</span>
+      </div>
+
+      <textarea
+        id="messageInput"
+        rows="6"
+        placeholder="Paste any suspicious SMS, WhatsApp message, or email (including links)..."
+      ></textarea>
+
+      <div class="controls-row">
+        <div class="controls-left">
+          <div class="algo-select-group">
+            <label for="algorithmSelect" class="select-label">Pattern engine</label>
+            <select id="algorithmSelect" class="select-input">
+              <option value="trie">Trie Search (Indexed)</option>
+              <option value="linear">Linear Search (Baseline)</option>
+            </select>
+          </div>
+          <label class="checkbox-label">
+            <input id="scanEmbeddedUrlsToggle" type="checkbox" checked />
+            <span>Also scan embedded links</span>
+          </label>
+        </div>
+
+        <div class="button-group">
+          <button id="clearBtn" type="button" class="btn btn-secondary">Clear</button>
+          <button id="analyzeBtn" type="button" class="btn btn-primary">Analyze Message</button>
+        </div>
+      </div>
+
+      <div class="examples-block">
+        <span class="examples-label">Quick sample inputs (for testing):</span>
+        <div class="example-chips" id="exampleChips">
+          <button type="button" class="chip" data-example="Dear customer, your bank account will be blocked. Update your KYC immediately using https://sbi-kyc-update.xyz/verify.">KYC Phishing SMS</button>
+          <button type="button" class="chip" data-example="Please share the 6-digit OTP you just received so I can cancel an unauthorized debit of Rs 15,000.">OTP Theft</button>
+          <button type="button" class="chip" data-example="This is the Cyber Crime Department. Transfer funds to our safe account immediately to avoid arrest warrant.">Impersonation Threat</button>
+          <button type="button" class="chip" data-example="Earn $500 daily liking videos on YouTube! Message @hr_desk on Telegram and pay $40 registration fee.">Job Task Scam</button>
+          <button type="button" class="chip" data-example="482913 is your one-time password for login. Do NOT share this OTP with anyone, including bank employees.">Legit OTP Alert</button>
+          <button type="button" class="chip" data-example="Hi, are we still meeting at 5 PM for the project review tomorrow?">Benign Chat</button>
+        </div>
+      </div>
+
+      <div id="loadingIndicator" class="loading-bar hidden" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loadingText">Analyzing…</span>
+      </div>
+
+      <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+    </section>
+
+    <section id="riskSection" class="results-section hidden" aria-live="polite">
+      <div class="section-heading">
+        <div>
+          <h2>Risk Assessment</h2>
+          <p id="riskTimestamp" class="section-subtitle">—</p>
+        </div>
+        <span id="riskTargetBadge" class="badge badge-neutral">Message Scan</span>
+      </div>
+
+      <div class="card risk-summary-card">
+        <div class="risk-score-col">
+          <div id="riskGauge" class="risk-gauge">
+            <span id="riskScoreValue" class="risk-score-num mono">0</span>
+            <span class="risk-score-max">/100</span>
+          </div>
+          <span id="riskClassBadge" class="badge badge-neutral">Inconclusive</span>
+          <span id="riskConfidenceText" class="small-meta">Confidence: —</span>
+        </div>
+        <div class="risk-details-col">
+          <h3 id="riskHeadline" class="risk-headline">—</h3>
+          <div class="risk-reasons-block">
+            <h4>Key Reasons</h4>
+            <ul id="riskReasonsList" class="reason-list"></ul>
+          </div>
+          <div class="risk-sources-row" id="riskSourcesRow"></div>
+          <p id="riskLimitations" class="limitations-note"></p>
+        </div>
+      </div>
+
+      <div id="indicatorsContainer" class="card sub-card hidden">
+        <h3>Detected Indicators</h3>
+        <div id="indicatorsList" class="indicators-list"></div>
+      </div>
+    </section>
+
+    <section id="resultsSection" class="results-section hidden" aria-live="polite">
+      <div class="section-heading">
+        <h2>Message Analysis Details</h2>
+        <span id="resultsAlgoTag" class="badge badge-neutral">Trie Search</span>
+      </div>
+
+      <div id="mlSignalsGrid" class="intel-grid hidden">
+        <article class="card intel-card">
+          <h3>NLP / ML Classification</h3>
+          <div class="ml-prob-row">
+            <span>Scam probability</span>
+            <strong id="mlProbValue" class="mono">—</strong>
+          </div>
+          <div class="bar-track">
+            <div id="mlProbBar" class="bar-fill bar-trie" style="width: 0%;"></div>
+          </div>
+          <dl id="mlDetails" class="kv-list mt-12"></dl>
+          <div id="mlFeaturesWrap" class="feature-chips-wrap"></div>
+        </article>
+        <article class="card intel-card">
+          <h3>Extracted Entities &amp; Context</h3>
+          <dl id="signalDetails" class="kv-list"></dl>
+          <div id="embeddedUrlsWrap" class="embedded-urls-wrap"></div>
+        </article>
+      </div>
+
+      <div id="statusBanner" class="status-banner"></div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">Algorithm Used</span>
+          <span id="metricAlgorithm" class="metric-value">—</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Execution Time</span>
+          <span id="metricTime" class="metric-value mono">—</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Matching Patterns</span>
+          <span id="metricCount" class="metric-value mono">—</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Top Match Type</span>
+          <span id="metricMatchType" class="metric-value">—</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Extracted Phrases</span>
+          <span id="metricPhrases" class="metric-value mono">—</span>
+        </div>
+      </div>
+
+      <div id="matchesList" class="matches-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>ScamSense</strong> — Real-World Scam &amp; Threat Detection Platform</span>
+      <span><a href="comparison.html">Compare Trie vs Linear →</a></span>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="pages/message-analyzer.js"></script>
+</body>
+</html>

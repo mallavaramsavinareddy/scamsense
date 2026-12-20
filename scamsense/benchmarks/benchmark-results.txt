@@ -1,0 +1,68 @@
+================================================================================
+ScamSense Benchmark Report: Trie Search vs. Linear Search
+================================================================================
+Java Version:         25.0.1
+Dataset File Size:    10255 records (data/scam_patterns.json)
+Warmup Iterations:    2 per query
+Measured Iterations:  5 per query (averaged)
+Timing Method:        System.nanoTime() (excludes dataset loading & Trie build)
+Note: Benchmarks run on subsets of data/scam_patterns.json up to the full dataset.
+================================================================================
+
+--------------------------------------------------------------------------------
+DATASET SIZE: 55 patterns | One-time Trie Build Time: 15.724 ms
+--------------------------------------------------------------------------------
+Query Type                   |  Trie (ms) | Linear(ms) |   Speedup | Matches |   Eq?
+-----------------------------+------------+------------+-----------+---------+------
+Short prefix (2-3 words)     |     0.1314 |     2.5519 |    19.41x |       2 |   YES
+Long prefix (5+ words)       |     0.3566 |     4.3275 |    12.14x |       1 |   YES
+Exact phrase query           |     0.1669 |     1.2844 |     7.70x |       2 |   YES
+No-match query               |     1.0149 |     5.0645 |     4.99x |       0 |   YES
+Multi-pattern message        |     0.3163 |     6.6250 |    20.95x |       2 |   YES
+
+--------------------------------------------------------------------------------
+DATASET SIZE: 1000 patterns | One-time Trie Build Time: 19.927 ms
+--------------------------------------------------------------------------------
+Query Type                   |  Trie (ms) | Linear(ms) |   Speedup | Matches |   Eq?
+-----------------------------+------------+------------+-----------+---------+------
+Short prefix (2-3 words)     |     0.1052 |     8.0729 |    76.74x |       2 |   YES
+Long prefix (5+ words)       |     0.1191 |    18.0285 |   151.40x |       1 |   YES
+Exact phrase query           |     0.0923 |     9.4316 |   102.14x |       2 |   YES
+No-match query               |     0.5574 |    71.5089 |   128.29x |       0 |   YES
+Multi-pattern message        |     0.1848 |    64.5381 |   349.23x |       2 |   YES
+
+--------------------------------------------------------------------------------
+DATASET SIZE: 5000 patterns | One-time Trie Build Time: 35.242 ms
+--------------------------------------------------------------------------------
+Query Type                   |  Trie (ms) | Linear(ms) |   Speedup | Matches |   Eq?
+-----------------------------+------------+------------+-----------+---------+------
+Short prefix (2-3 words)     |     0.0914 |    30.6555 |   335.33x |       2 |   YES
+Long prefix (5+ words)       |     0.1552 |    91.0439 |   586.55x |       1 |   YES
+Exact phrase query           |     0.0815 |    34.6142 |   424.71x |       2 |   YES
+No-match query               |     0.4675 |   305.7303 |   654.00x |       0 |   YES
+Multi-pattern message        |     0.3521 |   288.5947 |   819.55x |       2 |   YES
+
+--------------------------------------------------------------------------------
+DATASET SIZE: 10255 patterns | One-time Trie Build Time: 108.367 ms
+--------------------------------------------------------------------------------
+Query Type                   |  Trie (ms) | Linear(ms) |   Speedup | Matches |   Eq?
+-----------------------------+------------+------------+-----------+---------+------
+Short prefix (2-3 words)     |     0.0756 |    36.6909 |   485.46x |       2 |   YES
+Long prefix (5+ words)       |     0.1613 |   173.6790 |  1077.01x |       1 |   YES
+Exact phrase query           |     0.0872 |    72.8151 |   835.23x |       2 |   YES
+No-match query               |     0.5630 |   650.4049 |  1155.25x |       0 |   YES
+Multi-pattern message        |     0.1724 |   545.6514 |  3164.30x |       2 |   YES
+
+================================================================================
+INTERPRETATION NOTES
+================================================================================
+1. Trie build time is a ONE-TIME indexing cost paid when the server starts.
+2. On very small datasets (e.g. 55 patterns), Linear Search can be competitive because scanning a tiny
+   array in CPU cache has very little overhead.
+3. As the dataset grows to 1,000 - 10,000 patterns, exact/prefix/multi-phrase
+   lookups remain fast in the Trie while Linear Search time grows linearly
+   with the number of stored patterns.
+4. On no-match queries where Levenshtein typo fallback triggers, both
+   algorithms perform extra edit-distance work (Trie prunes non-matching
+   branches, while Linear Search scans every pattern).
+================================================================================

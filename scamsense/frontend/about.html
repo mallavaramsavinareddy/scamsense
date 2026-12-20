@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamSense — About</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="ScamSense Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.25 3.4 10.1 8 11 4.6-.9 8-5.75 8-11V5l-8-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-text">Scam<span>Sense</span></span>
+      </a>
+
+      <button id="navToggle" type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primaryNav">Menu</button>
+
+      <nav id="primaryNav" class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" data-nav="home">Home</a>
+        <a href="message-analyzer.html" data-nav="message-analyzer">Message Analyzer</a>
+        <a href="url-scanner.html" data-nav="url-scanner">URL Scanner</a>
+        <a href="history.html" data-nav="history">History</a>
+        <a href="dataset.html" data-nav="dataset">Dataset</a>
+        <a href="comparison.html" data-nav="comparison">Compare</a>
+        <a href="about.html" data-nav="about">About</a>
+      </nav>
+
+      <div id="serverStatus" class="status-pill status-checking" title="Backend API status">
+        <span class="status-dot"></span>
+        <span id="serverStatusText">Connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-intro">
+      <p class="eyebrow">Architecture · Security · Limitations</p>
+      <h1>About ScamSense</h1>
+      <p class="subtitle">
+        ScamSense combines real-world threat intelligence, passive domain inspection, NLP/ML classification,
+        and core data structures to provide transparent, explainable scam risk assessments.
+      </p>
+    </section>
+
+    <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+
+    <section class="info-grid">
+      <article class="card info-card">
+        <h3>1. Passive &amp; SSRF-Safe Inspection</h3>
+        <p>
+          Submitted URLs are strictly validated to block localhost, RFC 1918 private ranges, cloud metadata
+          (<code>169.254.169.254</code>), IPv6 ULA, and non-HTTP schemes. TLS certificates are read via SNI-pinned
+          handshakes to validated public IPs — zero HTTP GET requests are sent and no scripts execute.
+        </p>
+      </article>
+      <article class="card info-card">
+        <h3>2. Explainable Risk &amp; Honesty</h3>
+        <p>
+          Every scan returns a <code>0–100</code> score, classification (<code>Safe</code>, <code>Suspicious</code>,
+          <code>Malicious</code>, or <code>Inconclusive</code>), supporting indicators, and consulted sources.
+          Unknown URLs are never assumed safe when threat intelligence is missing or inconclusive.
+        </p>
+      </article>
+      <article class="card info-card">
+        <h3>3. Privacy &amp; Security Controls</h3>
+        <p>
+          API keys stay strictly server-side in OS environment variables or <code>.env</code>. Rate limiting,
+          explicit CORS allowlisting, CSP headers, directory-traversal protection, and automatic redaction
+          of OTPs, PAN, Aadhaar, card numbers, and secret query tokens protect users.
+        </p>
+      </article>
+    </section>
+
+    <section class="results-section">
+      <div class="intel-grid">
+        <article class="card intel-card">
+          <h3>Live Server Configuration Status</h3>
+          <dl id="aboutConfigDetails" class="kv-list"></dl>
+          <p class="limitations-note mt-12">API keys are never returned by the backend or embedded in frontend code.</p>
+        </article>
+        <article class="card intel-card">
+          <h3>Known Limitations</h3>
+          <ul class="reason-list">
+            <li>Automated analysis cannot guarantee sender intent or detect every novel social-engineering campaign.</li>
+            <li>Configured external threat intelligence feeds are required before classifying unknown URLs as <strong>Safe</strong>.</li>
+            <li>Public PhishTank new-user registrations are suspended; configure only if you hold a legacy key.</li>
+            <li>Always verify urgent banking, legal, or payment requests through official apps or printed helplines.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <div class="card sub-card">
+        <div class="section-header-inline">
+          <h3>Threat Intelligence &amp; Inspection Sources</h3>
+          <button id="recheckIntegrationsBtn" type="button" class="btn btn-secondary btn-sm">Re-check Integrations</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Source</th>
+                <th>Status</th>
+                <th>Role, Limits &amp; Last Check</th>
+              </tr>
+            </thead>
+            <tbody id="aboutSourcesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>ScamSense</strong> — Real-World Scam &amp; Threat Detection Platform</span>
+      <span><a href="index.html">Back to Home →</a></span>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="pages/about.js"></script>
+</body>
+</html>

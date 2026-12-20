@@ -1,0 +1,46 @@
+{
+  "messages": [
+    {"label":"scam","category":"Phishing","text":"Your cloud workspace login expires in 45 minutes. Re-authenticate right away at http://workspace-auth-check.click/signin to preserve stored files."},
+    {"label":"scam","category":"OTP Theft","text":"Hello sir this is card protection desk. Tell me the 6 digit sms code you got right now so we block the Rs 22,500 charge immediately."},
+    {"label":"scam","category":"UPI Scam","text":"Cashback bonus of Rs 1,750 waiting! Just open PhonePe, scan the QR attached below, and confirm with your UPI PIN to receive money."},
+    {"label":"scam","category":"Impersonation","text":"Urgent legal summons from Enforcement & Cyber Cell. A narcotics parcel was linked to your Aadhaar ID. Stay on video call and move funds to the verification account."},
+    {"label":"scam","category":"Job Scam","text":"Flexible online task job: rate 5 hotels daily and earn Rs 4,500. Contact our coordinator on Telegram @taskpay_hr and pay Rs 500 onboarding fee."},
+    {"label":"scam","category":"Delivery Scam","text":"Courier alert: Shipment #99182 stuck due to missing postcode. Reschedule within 6 hours and pay $1.80 redelivery fee at http://parcel-rebook-now.xyz."},
+    {"label":"scam","category":"Loan Scam","text":"Zero paperwork instant loan sanctioned for Rs 3,00,000! Transfer Rs 2,200 processing and insurance charge to proceed with payout today."},
+    {"label":"scam","category":"Tech Support","text":"Critical virus infection discovered on your laptop! Download AnyDesk now and read the 9-digit connection ID to our Microsoft technician."},
+    {"label":"scam","category":"Crypto Scam","text":"Limited allocation: our AI trading pool guarantees 200% monthly returns on USDT deposits. Transfer funds to the wallet address today."},
+    {"label":"scam","category":"CEO Fraud","text":"Hey are you free? I am stepping into an investor pitch and cannot answer phone calls. Please pick up four $100 Google Play cards urgently and text me the codes."},
+    {"label":"scam","category":"Prize Scam","text":"You won second prize of Rs 25,00,000 in the global lucky draw! Reply with your bank account number and Rs 4,000 tax fee to release winnings."},
+    {"label":"scam","category":"KYC Phishing","text":"Electricity utility notice: Service disconnects at 10 PM tonight over overdue bill. Install billupdate.apk from http://power-bill-pay.top immediately."},
+    {"label":"scam","category":"Seed Phrase Theft","text":"Metamask security upgrade required! Sync your wallet by entering your 12-word recovery phrase right now or assets will be frozen."},
+    {"label":"scam","category":"Banking Phishing","text":"We spotted an unapproved $890 debit on your checking card. Enter your card number, expiry date, and CVV to cancel it immediately."},
+    {"label":"scam","category":"SIM Swap/OTP","text":"Oops I entered your mobile number by mistake for my account recovery. Can you forward me that verification code you just received?"},
+
+    {"label":"legit","category":"Bank Security Alert","text":"Your OTP for online purchase of Rs 650 at MetroMart is 739204. Never share this OTP or your PIN with anyone."},
+    {"label":"legit","category":"Bank Statement","text":"Your monthly savings statement is ready to view inside our official banking app. Banks never ask for your password over SMS."},
+    {"label":"legit","category":"Work Email","text":"Quick update: the architecture review moved from 3 PM to 4 PM today because the design team is wrapping up a client demo."},
+    {"label":"legit","category":"Personal Chat","text":"Hey, do you want to grab dinner near the station around 7:30 tonight? I can reserve a table for two."},
+    {"label":"legit","category":"Delivery Update","text":"Your book order from PageTurner has been delivered to your building reception desk at 11:40 AM."},
+    {"label":"legit","category":"University Notice","text":"Midterm review session will take place on Friday in Lecture Hall 2. Please bring your syllabus handout."},
+    {"label":"legit","category":"Doctor Reminder","text":"Reminder: Your dental cleaning is scheduled for Wednesday at 9:00 AM. Call our front desk if you need to reschedule."},
+    {"label":"legit","category":"Tech Notification","text":"Build #184 passed all automated checks and is ready for staging deployment on Monday morning."},
+    {"label":"legit","category":"Awareness Tip","text":"Stay safe online: avoid clicking urgent KYC links from unknown numbers and remember QR codes are only for paying money."},
+    {"label":"legit","category":"Receipt","text":"Thank you for paying your fiber internet bill of Rs 1,199. Your invoice is available inside your account portal."},
+    {"label":"legit","category":"Casual","text":"I watched the match last night—what an incredible final over! Let us catch up during lunch tomorrow."},
+    {"label":"legit","category":"HR Notice","text":"Open enrollment for health benefits runs through the end of next week. Review the plan guide on the company intranet."},
+    {"label":"legit","category":"Support Ticket","text":"We received your question about invoice #INV-4092. A billing specialist will reply within two business days."},
+    {"label":"legit","category":"Travel","text":"Your train departs from Platform 4 at 08:15 AM. Please keep a digital copy of your ticket handy."},
+    {"label":"legit","category":"Software","text":"Your two-factor authentication settings were updated from your profile page. If you did this, no action is required."}
+  ],
+  "urls": [
+    {"label":"suspicious_lexical","url":"http://paypa1-secure-verify.xyz/login/update.apk"},
+    {"label":"suspicious_lexical","url":"https://sbi.co.in@malicious-login.top/kyc/verify"},
+    {"label":"suspicious_lexical","url":"http://198.51.100.42:8443/netbanking/confirm.php"},
+    {"label":"suspicious_lexical","url":"https://bit.ly/3x9FakeKyc"},
+    {"label":"suspicious_lexical","url":"https://hdfcbank.secure-account.verify-portal.info/invoice.pdf.exe"},
+    {"label":"legitimate","url":"https://www.google.com/"},
+    {"label":"legitimate","url":"https://www.paypal.com/signin"},
+    {"label":"legitimate","url":"https://example.com/"},
+    {"label":"legitimate","url":"https://sbi.co.in/"}
+  ]
+}
